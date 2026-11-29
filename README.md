@@ -12,7 +12,33 @@ A collection of Unreal Engine 5.4 coursework experiments involving C++ gameplay 
 - **Portal experiment:** C++ overlap detection teleports the player between linked portals, with a brief cooldown and scene-capture updates.
 - **Additional mesh experiments:** C++ procedural plane generation and static-to-procedural mesh conversion.
 
-## Gameplay gallery
+## GAM-495 gameplay refinements
+
+The projectile demonstration was expanded with three additional gameplay features:
+
+- **Muzzle flash:** A custom one-shot Niagara system (`MuzzleFlash_P`) is spawned from the C++ weapon firing function. Particle size, lifetime, and position were adjusted during in-editor testing.
+- **Live minimap:** An overhead orthographic Scene Capture Component 2D follows the player and renders the surrounding level to a texture displayed in a bottom-right UMG widget.
+- **Interactive target puzzle:** Three separate targets detect projectile collisions and retain their hit state. A reusable door Blueprint checks all three assigned target references and removes the door once every target has been hit. Repeated hits on a single target do not substitute for hitting the others.
+
+### Refined gameplay demonstration
+
+[Watch the updated gameplay demonstration (MP4)](Newest%20Gameplay.mp4)
+
+The recording showcases the updated prototype; the brief muzzle flash was tested in editor but is not clearly captured in this video.
+
+### Three-target puzzle
+
+![Three circular targets mounted on a wall](Screenshot%202026-11-28%20185053.png)
+
+### Puzzle-controlled door
+
+![Blue door controlled by the three targets](Screenshot%202026-11-28%20185106.png)
+
+### Live minimap
+
+![Overhead minimap displayed during gameplay](Screenshot%202026-11-28%20185329.png)
+
+## Gameplay gallery — original experiments
 
 Screenshots captured from the tested Unreal Engine 5.4 portfolio copy. These show prototype systems and technical experiments rather than a finished game.
 
@@ -49,6 +75,7 @@ The accompanying video demonstrates the procedural terrain experiment in motion.
 | System | Representative source |
 | --- | --- |
 | Projectiles, decals, Niagara color synchronization | [`FirstPerson415Projectile.cpp`](Source/FirstPerson415/FirstPerson415Projectile.cpp) |
+| Muzzle flash and weapon firing | [`TP_WeaponComponent.cpp`](Source/FirstPerson415/TP_WeaponComponent.cpp) and [`TP_WeaponComponent.h`](Source/FirstPerson415/TP_WeaponComponent.h) |
 | Dynamic material parameter changes | [`CubeDMIMod.cpp`](Source/FirstPerson415/CubeDMIMod.cpp) |
 | Perlin terrain generation and impact deformation | [`PerlinProcTerrain.cpp`](Source/FirstPerson415/PerlinProcTerrain.cpp) |
 | Portal overlap and scene capture | [`Portal.cpp`](Source/FirstPerson415/Portal.cpp) |
@@ -59,6 +86,7 @@ The accompanying video demonstrates the procedural terrain experiment in motion.
 - Unreal Engine **5.4**
 - **C++**, Unreal gameplay framework, Blueprints
 - Niagara visual effects, dynamic material instances, decals
+- Scene Capture 2D, render targets, and UMG
 - Procedural Mesh Component
 - Git and **Git LFS** for Unreal binary assets
 
