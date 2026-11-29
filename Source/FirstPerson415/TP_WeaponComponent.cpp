@@ -7,6 +7,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Animation/AnimInstance.h"
@@ -45,6 +47,13 @@ void UTP_WeaponComponent::Fire()
 	
 			// Spawn the projectile at the muzzle
 			World->SpawnActor<AFirstPerson415Projectile>(ProjectileClass, SpawnLocation, SpawnRotation, ActorSpawnParams);
+
+			if (MuzzleFlashEffect)
+			{
+				const FVector FlashLocation = SpawnLocation - SpawnRotation.Vector() * 60.0f;
+
+				UNiagaraFunctionLibrary::SpawnSystemAtLocation(World, MuzzleFlashEffect, FlashLocation, SpawnRotation);
+			}
 		}
 	}
 	
