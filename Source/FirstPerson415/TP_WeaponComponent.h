@@ -7,6 +7,7 @@
 #include "TP_WeaponComponent.generated.h"
 
 class AFirstPerson415Character;
+class UNiagaraSystem;
 
 UCLASS(Blueprintable, BlueprintType, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class FIRSTPERSON415_API UTP_WeaponComponent : public USkeletalMeshComponent
@@ -25,6 +26,9 @@ public:
 	/** AnimMontage to play each time we fire */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Gameplay)
 	UAnimMontage* FireAnimation;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Gameplay)
+	TObjectPtr<UNiagaraSystem> MuzzleFlashEffect;
 
 	/** Gun muzzle's offset from the characters location */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=Gameplay)
