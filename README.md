@@ -24,7 +24,7 @@ The projectile demonstration was expanded with three additional gameplay feature
 
 [Watch the updated gameplay demonstration (MP4)](Newest%20Gameplay.mp4)
 
-The recording showcases the updated prototype; the brief muzzle flash was tested in editor but is not clearly captured in this video.
+The recording predates the final rifle component repair. The muzzle flash was not visible during the instructor's review; its asset assignment and the weapon skeletal mesh were subsequently restored, and the author confirmed firing and the flash in editor.
 
 ### Three-target puzzle
 
@@ -98,6 +98,25 @@ The accompanying video demonstrates the procedural terrain experiment in motion.
 4. Inspect the available maps (`FirstPersonMap`, `PortalMAP`, and `ProcTerrainMAP`) and test their relevant mechanics.
 
 **Local verification completed:** The author opened and compiled this clean portfolio copy in Unreal Engine 5.4, confirmed that FirstPersonMap loads and shooting works, verified projectile colors, decals and splatter effects, tested linked portals in PortalMAP, and confirmed procedural terrain generation and projectile-driven deformation in ProcTerrainMAP.
+
+## GAM-495 ePortfolio artifact details
+
+- **Artifact name:** C++ Gameplay and Visual Effects Experiments
+- **Artifact description:** A collection of first-person Unreal Engine prototypes demonstrating projectile effects, dynamic materials, portals, procedural terrain, a live minimap, and a three-target door puzzle.
+- **Tools used:** Unreal Engine 5.4, C++, Visual Studio, Blueprints, Niagara, UMG, Scene Capture 2D, render targets, Git, and Git LFS.
+- **Highlighted skills:** Gameplay programming, event-driven logic, collision handling, visual effects integration, procedural geometry, interface design, debugging, and version control.
+
+## Artifact reflection
+
+**Creating and polishing the artifact.** I originally created these experiments for GAM-415 to explore how C++ and Unreal Engine could be used to develop gameplay and graphical effects. For GAM-495, I returned to the projectile demonstration and added a custom Niagara muzzle flash, a live overhead minimap, and a puzzle that requires the player to hit three separate targets before a door disappears.
+
+**What I learned.** I gained more experience integrating Niagara systems with C++ and exposing asset references to Blueprints. Creating the minimap taught me how to connect a scene capture to a render target, UI material, and widget. The target puzzle also gave me more practice with collision events, reusable actors, object references, and checking multiple gameplay conditions.
+
+**Challenges.** Getting the muzzle flash to look right required adjusting particle size, lifetime, and spawn position. I also encountered a Blueprint component-template warning after modifying the native weapon class. For the puzzle, I needed to ensure that repeated hits on one target would not count toward the other targets and that missing actor references would not cause runtime errors.
+
+**How I incorporated feedback.** My instructor awarded the artifact 87.5% and reported that the muzzle flash was not visible during his review, noting that its asset reference was set to None in the rifle Blueprint. I rebuilt the C++ project and investigated the weapon component. After encountering a pickup error, I restored the skeletal mesh and muzzle flash assignments and confirmed that the rifle could be picked up and the flash was visible again in editor. I committed the repaired Blueprint to the portfolio repository. This experience reinforced the importance of checking saved asset references and testing the version that other people will actually receive, rather than relying only on an earlier successful test.
+
+**How the artifact improved.** The refined project now demonstrates firing feedback, a live navigation aid, and a small interactive puzzle in addition to the original graphical experiments. The muzzle flash positioning and minimap presentation could still be polished further, but the additions demonstrate how I can integrate C++ systems, Blueprints, visual effects, and UI into an existing project. The final repair also addresses the specific issue identified during instructor review.
 
 ## Origin, asset provenance, and attribution
 
