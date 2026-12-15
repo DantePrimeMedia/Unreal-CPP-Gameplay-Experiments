@@ -50,7 +50,7 @@ void UTP_WeaponComponent::Fire()
 
 			if (MuzzleFlashEffect)
 			{
-				const FVector FlashLocation = SpawnLocation - SpawnRotation.Vector() * 60.0f;
+				const FVector FlashLocation = SpawnLocation + SpawnRotation.RotateVector(FVector(-50.0f, 9.0f, 6.0f));
 
 				UNiagaraFunctionLibrary::SpawnSystemAtLocation(World, MuzzleFlashEffect, FlashLocation, SpawnRotation);
 			}
